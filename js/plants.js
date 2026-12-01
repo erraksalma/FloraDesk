@@ -21,11 +21,11 @@ export function creercarte(plants) {
             <h2 class="text-xl font-bold text-rose-900 mt-3">
                 ${plant.name}
             </h2>
-            <p class="italic text-gray-500">${plant.scientificName}</p>
+            <p class=" text-black">${plant.scientificName}</p>
             <p>${plant.category}</p>
             <p>Exposition : ${plant.exposition}</p>
             <p>Arrosage : ${plant.watering}</p>
-            <p class="font-bold text-rose-700 mt-2">
+            <p class=" text-black mt-2">
                 ${plant.price} DH
             </p>
             <p>Stock : ${plant.quantity}</p>

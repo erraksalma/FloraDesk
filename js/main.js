@@ -4,7 +4,8 @@ import {
     creerdashboard,
     filtrerecherchetri,
     creermeteo,
-    creerfooter
+    creerfooter,
+    calculerKPIs
 } from "./render.js";
 import { chargerdata, creercarte  } from "./plants.js";
 creersidebar();
@@ -17,6 +18,7 @@ async function afficherplante() {
     const plants = await chargerdata();
 
     creercarte(plants);
+    calculerKPIs(plants);
 }
 
 afficherplante();

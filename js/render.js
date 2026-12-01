@@ -93,6 +93,17 @@ export function creermeteo() {
         </div>
     `;
 }
+
+export function calculerKPIs(plants) {
+    const quantite = plants.reduce((t, plant) => t + plant.quantity, 0);
+
+    const valeur = plants.reduce((t, plant) => t + plant.quantity * plant.price, 0);
+
+    document.getElementById("total-references").textContent = plants.length;
+    document.getElementById("total-stock").textContent = quantite;
+    document.getElementById("total-value").textContent = valeur + " DH";
+}
+
 export function creerfooter() {
     document.getElementById("footer").innerHTML = `
         <p class="text-center text-rose-900 py-6">
