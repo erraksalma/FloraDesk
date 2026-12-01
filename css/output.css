@@ -566,6 +566,9 @@
   .border-pink-200 {
     border-color: var(--color-pink-200);
   }
+  .border-red-500 {
+    border-color: var(--color-red-500);
+  }
   .border-slate-100 {
     border-color: var(--color-slate-100);
   }
@@ -655,6 +658,9 @@
   }
   .bg-red-100 {
     background-color: var(--color-red-100);
+  }
+  .bg-red-200 {
+    background-color: var(--color-red-200);
   }
   .bg-red-600 {
     background-color: var(--color-red-600);
@@ -1228,6 +1234,9 @@
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
   @media (width >= 40rem) {
+    .sm\:grid {
+      display: grid;
+    }
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
