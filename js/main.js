@@ -9,6 +9,7 @@ import {
 } from "./render.js";
 import { chargerdata, creercarte  } from "./plants.js";
 import {creerform} from "./form.js";
+import { pagination } from "./paginationn.js";
 creersidebar();
 creeheader();
 creerdashboard();
@@ -18,7 +19,7 @@ creerfooter();
 async function afficherplante() {
     const plants = await chargerdata();
 
-    creercarte(plants);
+    pagination(plants);
     calculerKPIs(plants);
 }
 afficherplante();
