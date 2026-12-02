@@ -3,16 +3,16 @@ export function creersidebar() {
         <div class="bg-pink-100 text-rose-900 p-5 lg:fixed lg:w-64 lg:h-screen">
             <h2 class="text-2xl font-bold mb-8">Flora🌺Desk</h2>
             <nav class="flex flex-col gap-4">
-                <a href="#dashboard">Tableau de bord</a>
-                <a href="#weather">Meteo agricole</a>
-                <a href="#inventory">Inventaire</a>
-                <a href="#plant-form">Ajouter une plante</a>
+                <a href="#dashboard">🌺 Tableau de bord</a>
+                <a href="#weather">🌺 Meteo agricole</a>
+                <a href="#inventory">🌺 Inventaire</a>
+                <a href="#plant-form">🌺 Ajouter une plante</a>
             </nav>
         </div>`;}
 export function creeheader() {
     document.getElementById("header").innerHTML = `
         <h1 class="text-3xl font-bold text-rose-900 text-center mb-6">
-            Tableau de bord
+           🌺 Tableau de bord
         </h1>`;}
 export function creerdashboard() {
     document.getElementById("dashboard").innerHTML = `
@@ -32,8 +32,8 @@ export function creerdashboard() {
         </div>`;}
 export function filtrerecherchetri() {
     document.getElementById("filter-bar").innerHTML = `
-        <h2 class="text-2xl font-bold text-rose-900 mb-4">
-            Inventaire des plantes
+        <h2 class="text-2xl font-bold text-rose-900 text-center mb-4">
+           🌺 Inventaire des plantes
         </h2>
         <div class="grid md:grid-cols-3 gap-3 mb-5">
             <input id="search" type="search"
@@ -75,7 +75,7 @@ export function creermeteo() {
                 <input id="city" type="text"
                        class="bg-white border rounded p-2" required>
 
-                <button type="submit"
+                <button
                         class="bg-rose-700 text-white rounded px-4 py-2">
                     Rechercher
                 </button>

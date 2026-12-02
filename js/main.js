@@ -8,6 +8,7 @@ import {
     calculerKPIs
 } from "./render.js";
 import { chargerdata, creercarte  } from "./plants.js";
+import {creerform} from "./form.js";
 creersidebar();
 creeheader();
 creerdashboard();
@@ -20,5 +21,5 @@ async function afficherplante() {
     creercarte(plants);
     calculerKPIs(plants);
 }
-
 afficherplante();
+creerform();
