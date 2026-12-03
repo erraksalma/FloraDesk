@@ -13,8 +13,6 @@
     --color-pink-200: oklch(89.9% 0.061 343.231);
     --color-rose-700: oklch(51.4% 0.222 16.935);
     --color-rose-900: oklch(41% 0.159 10.272);
-    --color-slate-800: oklch(27.9% 0.041 260.031);
-    --color-gray-500: oklch(55.1% 0.027 264.364);
     --color-black: #000;
     --color-white: #fff;
     --spacing: 0.25rem;
@@ -233,9 +231,6 @@
   .flex-col {
     flex-direction: column;
   }
-  .flex-wrap {
-    flex-wrap: wrap;
-  }
   .justify-center {
     justify-content: center;
   }
@@ -267,9 +262,6 @@
   .bg-red-200 {
     background-color: var(--color-red-200);
   }
-  .bg-rose-700 {
-    background-color: var(--color-rose-700);
-  }
   .bg-rose-900 {
     background-color: var(--color-rose-900);
   }
@@ -290,12 +282,6 @@
   }
   .p-5 {
     padding: calc(var(--spacing) * 5);
-  }
-  .px-4 {
-    padding-inline: calc(var(--spacing) * 4);
-  }
-  .py-2 {
-    padding-block: calc(var(--spacing) * 2);
   }
   .py-6 {
     padding-block: calc(var(--spacing) * 6);

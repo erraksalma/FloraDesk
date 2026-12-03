@@ -63,32 +63,33 @@ export function filtrerecherchetri() {
 }
 
 export function creermeteo() {
+
     document.getElementById("weather").innerHTML = `
         <div class="bg-white p-5 rounded-lg mb-6 border">
 
-            <h2 class="text-xl font-bold text-rose-900 mb-4">
-                Meteo
+            <h2 class="text-xl font-bold text-rose-900 text-center mb-4">
+                Météo agricole
             </h2>
 
-            <form id="weather-form" class="flex flex-wrap gap-2 mb-4">
+            <select id="ville" class="border  text-center rounded p-2 mb-4">
+                <option value="">Choisir une ville</option>
+                <option>Rabat</option>
+                <option>Youssoufia</option>
+                <option>Nador</option>
+                <option>Safi</option>
+                <option>Casablanca</option>
+                <option>Agadir</option>
+                <option>Marrakech</option>
+                <option>Meknès</option>
+            </select>
 
-                <input id="city" type="text"
-                       class="bg-white border rounded p-2" required>
-
-                <button
-                        class="bg-rose-700 text-white rounded px-4 py-2">
-                    Rechercher
-                </button>
-
-            </form>
-            <p id="weather-status"></p>
+            <h3 id="currentCity" class="font-bold mb-4"></h3>
 
             <div class="grid sm:grid-cols-3 gap-3">
-                <p>Temperature : <span id="temperature"></span></p>
-                <p>Vent : <span id="Vent"></span></p>
-                <p>Pluie : <span id="Pluie"></span></p>
+                <p>Température : <span id="temp"></span></p>
+                <p>Vent : <span id="vent"></span></p>
+                <p>Précipitations : <span id="precipitations"></span></p>
             </div>
-            <p id="weather-advice" class="mt-4"></p>
 
         </div>
     `;
