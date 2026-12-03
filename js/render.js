@@ -38,25 +38,31 @@ export function filtrerecherchetri() {
         <div class="grid md:grid-cols-3 gap-3 mb-5">
             <input id="search" type="search"
                    class="bg-white border rounded p-3">
-            <select id="category-filter"
-                    class="bg-white border rounded p-3">
-                <option value="">Toutes les catégories</option>
-                <option>Aromatique</option>
-                <option>Plante ornementale</option>
-                <option>Arbre fruitier</option>
-                <option>Succulente</option>
-                <option>Plante d'interieur</option>
-            </select>
-            <select id="sort"
-                    class="bg-white border rounded p-3">
-                <option >Nom A-Z</option>
-                <option >Nom Z-A</option>
-                <option >Prix croissant</option>
-                <option >Prix decroissant</option>
-                <option>Stock croissant</option>
-                <option>Stock decroissant</option>
+           <select id="category-filter"
+        class="bg-white border rounded p-3">
 
-            </select>
+    <option value="">Toutes les catégories</option>
+    <option>Aromatique</option>
+    <option>Plante ornementale</option>
+    <option>Arbre fruitier</option>
+    <option>Succulente</option>
+    <option>Plante d'intérieur</option>
+
+</select>
+            <select id="sort" class="bg-white border rounded p-3">
+
+    <option value="">Trier par</option>
+
+    <option value="az">Nom A-Z</option>
+    <option value="za">Nom Z-A</option>
+
+    <option value="prix-asc">Prix croissant</option>
+    <option value="prix-desc">Prix décroissant</option>
+
+    <option value="stock-asc">Stock croissant</option>
+    <option value="stock-desc">Stock décroissant</option>
+
+</select>
 
         </div>
     `;

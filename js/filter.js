@@ -1,56 +1,69 @@
-import { creercarte } from "./plants.js";
-export function rechercher(plants){
-  const search= document.getElementById("search");
-  search.addEventListener("input",()=>{
-    const texte= search.value.toLowerCase();
-    const result = plants.filter(plant=>plant.name.toLowerCase().includes(texte));
-    creercarte(result);
-  });
-}
-export function filtrer(plants) {
+import { pagination } from "./paginationn.js";
 
+export function filtrage(plants) {
+
+    const search = document.getElementById("search");
     const category = document.getElementById("category-filter");
+    const sort = document.getElementById("sort");
 
-    category.addEventListener("change", () => {
+    const categories = [...new Set(plants.map(p => p.category))];
 
-        const valeur = category.value;
+    category.innerHTML = '<option value="">Toutes les catégories</option>';
 
-        if (valeur === "") {
-            creercarte(plants);
-        } else {
-            const result = plants.filter(plant =>
-                plant.category === valeur
-            );
-
-            creercarte(result);
-        }
+    categories.forEach(cat => {
+        category.add(new Option(cat, cat));
     });
-}
-export function trier(plants){
-    const sort= document.getElementById("sort");
-    sort.addEventListener("change",()=>{
-        let result=[...plants];
-        switch(sort.value){
-            case "NOM A-Z": result.sort((a,b) => a.name.localeCompare(b.name));
-            break;
 
-            case "NOM Z-A": result.sort((a,b) => b.name.localeCompare(a.name));
-            break;
-             case "Prix croissant":
+    function afficher() {
+
+        let result = [...plants];
+        const texte = search.value.toLowerCase().trim();
+
+        // Recherche
+        result = result.filter(p =>
+            p.name.toLowerCase().startsWith(texte) ||
+            (p.scientificName || "").toLowerCase().startsWith(texte)
+        );
+
+        // Filtre
+        if (category.value !== "") {
+            result = result.filter(p =>
+                p.category === category.value
+            );
+        }
+
+        // Tri
+        switch (sort.value) {
+
+            case "az":
+                result.sort((a, b) => a.name.localeCompare(b.name));
+                break;
+
+            case "za":
+                result.sort((a, b) => b.name.localeCompare(a.name));
+                break;
+
+            case "prix-asc":
                 result.sort((a, b) => a.price - b.price);
                 break;
 
-            case "Prix decroissant":
+            case "prix-desc":
                 result.sort((a, b) => b.price - a.price);
                 break;
 
-            case "Stock croissant":
+            case "stock-asc":
                 result.sort((a, b) => a.quantity - b.quantity);
                 break;
 
-            case "Stock decroissant":
+            case "stock-desc":
                 result.sort((a, b) => b.quantity - a.quantity);
                 break;
-        }creercarte(result);
-    })
+        }
+
+        pagination(result, true);
+    }
+
+    search.addEventListener("input", afficher);
+    category.addEventListener("change", afficher);
+    sort.addEventListener("change", afficher);
 }
