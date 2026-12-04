@@ -49,8 +49,7 @@ export function filtrerecherchetri() {
     <option>Plante d'intérieur</option>
 
 </select>
-            <select id="sort" class="bg-white border rounded p-3">
-
+<select id="sort" class="bg-white border rounded p-3">
     <option value="">Trier par</option>
 
     <option value="az">Nom A-Z</option>
@@ -67,19 +66,13 @@ export function filtrerecherchetri() {
         </div>
     `;
 }
-
 export function creermeteo() {
-
     document.getElementById("weather").innerHTML = `
-
         <div class="bg-white p-5 rounded-lg mb-6 border">
-
             <h2 class="text-xl font-bold text-rose-900 text-center mb-4">
                 Meteo agricole
             </h2>
-
             <label for="ville">Ville :</label>
-
             <select id="ville" class="border rounded p-2 mb-4">
                 <option value="">Choisir une ville</option>
                 <option>Rabat</option>
@@ -96,19 +89,13 @@ export function creermeteo() {
                 <span class="inline-block animate-spin">⟳</span>
                 Chargement de meteo...
             </div>
-
             <p id="erreur-meteo" class="text-red-600 mb-3"
                 role="alert"></p>
-
             <h3 id="currentCity" class="font-bold mb-4"></h3>
-
             <div class="grid sm:grid-cols-3 gap-3">
-
                 <p>Temperature : <span id="temp"></span></p>
-
                 <p>Vent : <span id="vent"></span></p>
-
-                <p>Precipitations : <span id="precipitations"></span></p>
+                <p>Precipitation : <span id="precipitations"></span></p>
 
             </div>
 

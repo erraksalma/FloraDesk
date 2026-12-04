@@ -2,11 +2,9 @@ import { creercarte } from "./plants.js";
 
 let page = 1;
 export function pagination(plants, r = false) {
-
     if (r) {
         page = 1;
     }
-
     const debut = (page - 1) * 6;
     const fin = debut + 6;
     creercarte(plants.slice(debut, fin));
