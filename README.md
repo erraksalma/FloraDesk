@@ -1,10 +1,10 @@
-FloraDesk
+# FloraDesk
 
-Présentation:
+## Présentation
 
 FloraDesk est une application web de gestion de pépinière réalisée dans le cadre de la formation YouCode. Elle permet de gérer l'inventaire des plantes, de suivre les stocks et de consulter la météo locale afin d'adapter leur entretien.
 
-Fonctionnalités:
+## Fonctionnalités
 
 - Chargement initial des plantes depuis un fichier JSON.
 - Ajout, modification et suppression des plantes avec confirmation de suppression.
@@ -18,7 +18,7 @@ Fonctionnalités:
 - Sauvegarde de l'inventaire avec localStorage.
 - Interface responsive adaptée aux différents écrans.
 
-Technologies utilisées:
+## Technologies utilisées
 
 - HTML5 : structure de l'interface.
 - Tailwind CSS : mise en page et responsive.
@@ -28,8 +28,9 @@ Technologies utilisées:
 - localStorage : persistance des données.
 - Git, GitHub et Jira : versioning et suivi du projet.
 
-Structure du projet:
+## Structure du projet
 
+```text
 FloraDesk/
 ├── index.html
 ├── css/
@@ -47,3 +48,30 @@ FloraDesk/
 │   ├── meteo.js
 │   └── localstorage.js
 └── README.md
+```
+
+## Instructions de lancement
+
+1. Cloner le dépôt :
+
+   ```bash
+   git clone https://github.com/erraksalma/FloraDesk.git
+   cd FloraDesk
+   ```
+
+2. Ouvrir le projet dans Visual Studio Code.
+3. Ouvrir `index.html` avec l’extension Live Server.
+
+Pour modifier les styles Tailwind CSS, installer les dépendances et lancer la compilation dans un terminal :
+
+```bash
+npm install
+npx @tailwindcss/cli -i ./css/input.css -o ./css/output.css --watch
+```
+
+Une connexion Internet est nécessaire pour consulter la météo.
+
+
+
+- Dépôt GitHub : https://github.com/erraksalma/FloraDesk
+- Tableau Jira : https://salmaerrak7.atlassian.net/jira/software/projects/FLORA/boards/37
