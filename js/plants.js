@@ -1,28 +1,31 @@
 export async function chargerdata() {
-  const list = document.getElementById("list");
 
-  list.textContent = "Chargement des plantes...";
+    const list = document.getElementById("list");
 
-  try {
-    const response = await fetch("./data/plants.json");
+    list.textContent = "Chargement des plantes...";
 
-    if (!response.ok) {
-      throw new Error("Erreur JSON");
+    try {
+        const response = await fetch("./data/plants.json");
+        if (!response.ok) {
+            throw new Error("Erreur JSON");
+        }
+        const data = await response.json();
+        const plants = data.plants;
+        if (!Array.isArray(plants)) {
+            throw new Error("Données invalides");
+        }
+        list.textContent = "";
+
+        return plants;
+
+    } catch (e) {
+
+        list.textContent = "Impossible de charger les plantes";
+
+        console.error(e);
+
+        return null;
     }
-    const plants = await response.json();
-    if (!Array.isArray(plants)) {
-      throw new Error("Donnes invalides");
-    }
-    list.textContent = "";
-    return plants;
-  } catch (e) {
-    list.innerHTML = `
-            <p class="col-span-full text-center text-red-600 p-5">
-                Impossible de charger les plantes
-            </p>
-        `;
- return null;
-  }
 }
 export function creercarte(plants) {
   const liste = document.getElementById("list");
