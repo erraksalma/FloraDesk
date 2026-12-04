@@ -18,7 +18,7 @@ export function creerdashboard() {
     document.getElementById("dashboard").innerHTML = `
         <div class="grid sm:grid-cols-3 gap-4 mb-6">
             <article class="bg-white p-5 rounded-lg border ">
-                <h2>Total références</h2>
+                <h2>Total references</h2>
                 <p id="total-references" class="text-2xl font-bold text-rose-700">0</p>
             </article>
             <article class="bg-white p-5 rounded-lg border ">
@@ -41,7 +41,7 @@ export function filtrerecherchetri() {
            <select id="category-filter"
         class="bg-white border rounded p-3">
 
-    <option value="">Toutes les catégories</option>
+    <option value="">Toutes les categories</option>
     <option>Aromatique</option>
     <option>Plante ornementale</option>
     <option>Arbre fruitier</option>
@@ -59,8 +59,8 @@ export function filtrerecherchetri() {
     <option value="prix-asc">Prix croissant</option>
     <option value="prix-desc">Prix décroissant</option>
 
-    <option value="stock-asc">Stock croissant</option>
-    <option value="stock-desc">Stock décroissant</option>
+    <option value="s+">Stock croissant</option>
+    <option value="s-">Stock décroissant</option>
 
 </select>
 
@@ -71,13 +71,16 @@ export function filtrerecherchetri() {
 export function creermeteo() {
 
     document.getElementById("weather").innerHTML = `
+
         <div class="bg-white p-5 rounded-lg mb-6 border">
 
             <h2 class="text-xl font-bold text-rose-900 text-center mb-4">
-                Météo agricole
+                Meteo agricole
             </h2>
 
-            <select id="ville" class="border  text-center rounded p-2 mb-4">
+            <label for="ville">Ville :</label>
+
+            <select id="ville" class="border rounded p-2 mb-4">
                 <option value="">Choisir une ville</option>
                 <option>Rabat</option>
                 <option>Youssoufia</option>
@@ -88,14 +91,30 @@ export function creermeteo() {
                 <option>Marrakech</option>
                 <option>Meknès</option>
             </select>
+            <div id="loader" class="hidden text-rose-900 mb-3"
+                role="status">
+                <span class="inline-block animate-spin">⟳</span>
+                Chargement de meteo...
+            </div>
+
+            <p id="erreur-meteo" class="text-red-600 mb-3"
+                role="alert"></p>
 
             <h3 id="currentCity" class="font-bold mb-4"></h3>
 
             <div class="grid sm:grid-cols-3 gap-3">
-                <p>Température : <span id="temp"></span></p>
+
+                <p>Temperature : <span id="temp"></span></p>
+
                 <p>Vent : <span id="vent"></span></p>
-                <p>Précipitations : <span id="precipitations"></span></p>
+
+                <p>Precipitations : <span id="precipitations"></span></p>
+
             </div>
+
+            <p id="conseil" class="text-green-800 mt-4">
+                Sélectionnez une ville pour obtenir un conseil.
+            </p>
 
         </div>
     `;

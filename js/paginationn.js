@@ -1,45 +1,37 @@
 import { creercarte } from "./plants.js";
 
 let page = 1;
+export function pagination(plants, r = false) {
 
-export function pagination(plants, reset = false) {
-
-    if (reset) {
+    if (r) {
         page = 1;
     }
 
     const debut = (page - 1) * 6;
     const fin = debut + 6;
-
     creercarte(plants.slice(debut, fin));
-
-    const totalPages = Math.ceil(plants.length / 6);
-
+    const tpages = Math.ceil(plants.length / 6);
     document.getElementById("pagination").innerHTML = `
         <div class="flex justify-center gap-4 mt-6">
-
-            <button id="precedent" class="bg-pink-200 p-2 rounded">
-                Précédent
+            <button id="prec" class="bg-pink-200 p-2 rounded">
+                Prec
             </button>
-
-            <span>Page ${totalPages === 0 ? 0 : page} / ${totalPages}</span>
-
-            <button id="suivant" class="bg-pink-200 p-2 rounded">
-                Suivant
+            <span>Page ${tpages === 0 ? 0 : page} / ${tpages}</span>
+            <button id="suiv" class="bg-pink-200 p-2 rounded">
+                suiv
             </button>
-
         </div>
     `;
 
-    document.getElementById("precedent").onclick = () => {
+    document.getElementById("prec").onclick = () => {
         if (page > 1) {
             page--;
             pagination(plants);
         }
     };
 
-    document.getElementById("suivant").onclick = () => {
-        if (page < totalPages) {
+    document.getElementById("suiv").onclick = () => {
+        if (page < tpages) {
             page++;
             pagination(plants);
         }
