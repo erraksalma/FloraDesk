@@ -108,13 +108,15 @@ export function creermeteo() {
 }
 
 export function calculerKPIs(plants) {
-    const quantite = plants.reduce((t, plant) => t + plant.quantity, 0);
+    let arr=plants.filter(e=>e.quantity > 0)
+    console.log(arr)
+    let quantite = arr.reduce((t, plant) => t + plant.quantity, 0);
 
-    const valeur = plants.reduce((t, plant) => t + plant.quantity * plant.price, 0);
+    let valeur = arr.reduce((t, plant) => t +( plant.quantity * plant.price), 0);
 
-    document.getElementById("total-references").textContent = plants.length;
-    document.getElementById("total-stock").textContent = quantite;
-    document.getElementById("total-value").textContent = valeur + " DH";
+    document.getElementById("total-references").textContent =arr.length;
+    document.getElementById("total-stock").textContent = `${quantite}`
+    document.getElementById("total-value").textContent = `${valeur} DH`
 }
 
 export function creerfooter() {
