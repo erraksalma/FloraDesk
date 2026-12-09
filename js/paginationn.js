@@ -1,5 +1,4 @@
 import { creercarte } from "./plants.js";
-
 let page = 1;
 export function pagination(plants, r = false) {
     if (r) {

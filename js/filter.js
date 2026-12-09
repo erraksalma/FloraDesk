@@ -8,14 +8,12 @@ export function filtrage(plants) {
   categories.forEach((cat) => {
     category.add(new Option(cat, cat));
   });
-  function afficher() {
-    let result = [...plants];
+  function afficher() {    let result = [...plants];
     const texte = search.value.toLowerCase().trim();
     result = result.filter(
       (p) =>
         p.name.toLowerCase().startsWith(texte) ||
-        (p.scientificName || "").toLowerCase().startsWith(texte),
-    );
+        (p.scientificName || "").toLowerCase().startsWith(texte),);
     if (category.value !== "") {
       result = result.filter((p) => p.category === category.value);
     }

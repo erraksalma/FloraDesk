@@ -72,7 +72,7 @@ export function creermeteo() {
             <h2 class="text-xl font-bold text-rose-900 text-center mb-4">
                 Meteo agricole
             </h2>
-            <label for="ville">Ville :</label>
+            <label >Ville :</label>
             <select id="ville" class="border rounded p-2 mb-4">
                 <option value="">Choisir une ville</option>
                 <option>Rabat</option>
@@ -84,13 +84,10 @@ export function creermeteo() {
                 <option>Marrakech</option>
                 <option>Meknès</option>
             </select>
-            <div id="loader" class="hidden text-rose-900 mb-3"
-                role="status">
-                <span class="inline-block animate-spin">⟳</span>
+            <div id="loader" class="hidden text-rose-900 mb-3">
                 Chargement de meteo...
             </div>
-            <p id="erreur-meteo" class="text-red-600 mb-3"
-                role="alert"></p>
+            <p id="erreur-meteo" class="text-red-600 mb-3"></p>
             <h3 id="currentCity" class="font-bold mb-4"></h3>
             <div class="grid sm:grid-cols-3 gap-3">
                 <p>Temperature : <span id="temp"></span></p>
@@ -100,7 +97,7 @@ export function creermeteo() {
             </div>
 
             <p id="conseil" class="text-green-800 mt-4">
-                Sélectionnez une ville pour obtenir un conseil.
+                Selectionner une ville pour obtenir un conseil
             </p>
 
         </div>
@@ -113,7 +110,7 @@ export function calculerKPIs(plants) {
     let quantite = arr.reduce((t, plant) => t + plant.quantity, 0);
 
     let valeur = arr.reduce((t, plant) => t +( plant.quantity * plant.price), 0);
-
+   
     document.getElementById("total-references").textContent =arr.length;
     document.getElementById("total-stock").textContent = `${quantite}`
     document.getElementById("total-value").textContent = `${valeur} DH`

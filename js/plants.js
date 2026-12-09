@@ -1,29 +1,19 @@
 export async function chargerdata() {
-
     const list = document.getElementById("list");
-
     list.textContent = "Chargement des plantes...";
-
     try {
         const response = await fetch("./data/plants.json");
         if (!response.ok) {
             throw new Error("Erreur JSON");
         }
         const data = await response.json();
-        const plants = data.plants;
-        if (!Array.isArray(plants)) {
-            throw new Error("Données invalides");
-        }
+        
         list.textContent = "";
-
-        return plants;
-
+        return data.plants;
     } catch (e) {
 
         list.textContent = "Impossible de charger les plantes";
-
         console.error(e);
-
         return null;
     }
 }
@@ -63,7 +53,8 @@ export function creercarte(plants) {
         Stock critique
        </span>`
                 : ""
-            } <div class="flex gap-2 mt-3">
+            } 
+    <div class="flex gap-2 mt-3">
 
     <button data-id="${plant.id}"
         class="modifier bg-green-500 px-3 py-2 rounded">
